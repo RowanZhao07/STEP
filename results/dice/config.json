@@ -1,0 +1,10 @@
+{
+  "variant": "dice",
+  "epochs": 16,
+  "batch": 8,
+  "seed": 42,
+  "train_images": 1464,
+  "params": 3994734,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

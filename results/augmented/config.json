@@ -1,0 +1,9 @@
+{
+  "seed": 42,
+  "epochs": 6,
+  "batch": 6,
+  "init": "boundary",
+  "params": 3994734,
+  "head_lr": 8e-05,
+  "tail_lr": 0
+}

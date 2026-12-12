@@ -1,0 +1,28 @@
+{
+  "train": {
+    "ids": 1464,
+    "split_sha256": "129f1fe991729b1862115b77738c938c149c1f167baa02b4b3186aea9f0d6a84",
+    "archive_crc32_matches": {
+      "JPEGImages": 1464,
+      "SegmentationClass": 1464
+    },
+    "mismatches": [],
+    "image_dirs": {
+      "JPEGImages": 313,
+      "train2012": 1151
+    }
+  },
+  "val": {
+    "ids": 1449,
+    "split_sha256": "6f8edc37993764f6e212237d39546fb595246244147e8a050813c520aac0ade1",
+    "archive_crc32_matches": {
+      "JPEGImages": 1449,
+      "SegmentationClass": 1449
+    },
+    "mismatches": [],
+    "image_dirs": {
+      "JPEGImages": 327,
+      "val2012": 1122
+    }
+  }
+}

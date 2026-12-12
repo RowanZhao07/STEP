@@ -1,0 +1,18 @@
+{
+  "train_images": 10582,
+  "val_images": 1449,
+  "voc_masks": 1464,
+  "additional_sbd_masks": 9118,
+  "sbd_train": 8498,
+  "sbd_val": 2857,
+  "sbd_unique": 11355,
+  "sbd_ids_in_voc_val": 1103,
+  "sbd_ids_in_voc_train": 1134,
+  "train_val_id_overlap": 0,
+  "train_val_identical_jpeg_overlap": 0,
+  "train_ids_sha256": "d1326bd532648d73bc4b1bd275434eba81930982dc7401a65a8cecb26c028e24",
+  "val_ids_sha256": "cdc1326d12f69ce5153aa5da04a4d8783e146868d42d19f82f44e74b97ac907d",
+  "sbd_archive_md5": "82b4d87ceb2ed10f6038a1cba92111cb",
+  "sbd_url": "https://www2.eecs.berkeley.edu/Research/Projects/CS/vision/grouping/semantic_contours/benchmark.tgz",
+  "mask_priority": "VOC SegmentationClass, then SBD GTcls.Segmentation"
+}

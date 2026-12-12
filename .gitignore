@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.pth
+*.pt
+*.npy
+runs/
+prediction.png
+VOCdevkit/
+data/
+dinov3-pspnet/
+semseg/
+voc-dinov3-pspnet/

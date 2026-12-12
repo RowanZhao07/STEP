@@ -1,0 +1,15 @@
+{
+  "variant": "base",
+  "epochs": 16,
+  "batch": 8,
+  "seed": 42,
+  "train_images": 10582,
+  "params": 3698965,
+  "steps": 21168,
+  "train_seconds": 824.9425276999937,
+  "peak_training_allocated_MiB": 225.19140625,
+  "peak_training_reserved_MiB": 276.0,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "head_sha256": "cd3b5c9323d701b99c0a1666d9dd41129d8cb7841a5dcc9b7f052930d948638d"
+}

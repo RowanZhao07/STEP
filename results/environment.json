@@ -1,0 +1,25 @@
+{
+  "python": "3.13.9",
+  "platform": "Windows",
+  "packages": {
+    "torch": "2.11.0+cu128",
+    "torchvision": "0.26.0+cu128",
+    "numpy": "2.5.4",
+    "Pillow": "12.3.0"
+  },
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "cuda_runtime": "12.8",
+  "backbone_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+  "checkpoint_sha256": {
+    "runs/base/head.pt": "ac68cac775ac736f3a7962871c94a8d44548f8fd00d0b11764c7b48818e1af63",
+    "runs/fusion/head.pt": "bc44596af7ddb596f967aec21909ccdabe75d8e73e689d3d4afa2fad860632d0",
+    "runs/boundary/head.pt": "a5353baa71894031c75daae74c8ed70243e3540e05fd6110e50d3737610dcb45",
+    "runs/augmented/head.pt": "734cab50144cdc940b947955689916536ec7da92eb80b99c5b805f7b8f38631c",
+    "runs/adapted/head.pt": "8a7c36e2b795640f797f37196c5165071ca591fad2a7ed7184d4f06acb261ee4",
+    "runs/adapted/tail.pt": "9f523b21652f252197d91ccdb853e394735590d8247746de944642f21215e885",
+    "runs/dice/head.pt": "e3e282cdd3d0f9aad2ad466a0620a8ed57c96453db76ee7be79ae0ca63cbaeef",
+    "runs/lora/adapter.pt": "f2f939c6f0ca7cee32dedee5d57b75f12087409537c859721f64b9686598a168",
+    "runs/lora/head.pt": "b8ece1c37b63190042abe1703f3dbdcef2e11d4a788aa6afc1d7740676ccdd59",
+    "runs/presence/presence.pt": "ceee87123d4e1f12ec1ab90a56c6e196ce212ec29c42f077d5461008d0b1f8a3"
+  }
+}

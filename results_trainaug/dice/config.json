@@ -1,0 +1,15 @@
+{
+  "variant": "dice",
+  "epochs": 16,
+  "batch": 8,
+  "seed": 42,
+  "train_images": 10582,
+  "params": 3994734,
+  "steps": 21168,
+  "train_seconds": 2498.2903531999946,
+  "peak_training_allocated_MiB": 315.033203125,
+  "peak_training_reserved_MiB": 388.0,
+  "torch": "2.11.0+cu128",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "head_sha256": "625b43e5c3ec6270bebfd42837d19a1088414d646d0acf46e4e9107bf540e1d1"
+}

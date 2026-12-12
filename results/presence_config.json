@@ -1,0 +1,9 @@
+{
+  "train_images": 1464,
+  "diagnostic_fit": 1220,
+  "diagnostic_holdout": 244,
+  "diagnostic_mAP": 95.02239022269599,
+  "epochs": 20,
+  "prior_min_log": -5,
+  "params": 141448
+}
