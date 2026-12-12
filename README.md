@@ -1,5 +1,12 @@
 # STEP — STrataEdge-Pspnet
 
+![Python](https://img.shields.io/badge/python-3.13-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/pytorch-2.11%20%2B%20CUDA%2012.8-EE4C2C?logo=pytorch&logoColor=white)
+![Task](https://img.shields.io/badge/task-semantic%20segmentation-4B8BBE)
+![Dataset](https://img.shields.io/badge/dataset-PASCAL%20VOC2012-2E7D32)
+
+**Language**: Python 3.13 · **Framework**: PyTorch 2.11 + torchvision · **Backbone**: DINOv3 ViT-S/16 (frozen)
+
 **StrataEdge-PSP** 是一个基于 **DINOv3 ViT-S/16** 骨干与 **PSPNet** 金字塔池化解码器的图像语义分割网络，
 在标准 PSP 头之上加入两项改进：**Strata**（跨层特征融合）与 **Edge**（边界监督）。
 
@@ -11,21 +18,68 @@
 
 ## 核心结果
 
-在 **PASCAL VOC2012**（1,464 train / 1,449 val）上的全图单尺度评测：
+PASCAL VOC2012（1,464 train / 1,449 val，21 类）全图单尺度：
 
 | 模型 | mIoU | pAcc | mAcc | 边界带 mIoU |
 |---|---:|---:|---:|---:|
 | 原始 DINOv3 + PSPNet（base） | 84.53 | 96.78 | 91.23 | 54.84 |
 | **StrataEdge-PSP（dice）+ RGB 引导** | **85.02** | **96.93** | 91.24 | **61.13** |
 
-在对齐公开方法的中心裁剪、五尺度加翻转协议下，共享骨干的双头配置达到 **86.72%**（公开参考 86.68%）。
-边界带 mIoU 从 54.84% 提升到 61.13%，说明增益主要来自轮廓定位。
-详见 [RESULTS.md](RESULTS.md)（VOC）与 [TRAINAUG.md](TRAINAUG.md)（VOC+SBD trainaug）。
+对齐公开方法的中心裁剪 + 五尺度翻转下，共享骨干的双头配置达到 **86.72%**（公开参考 86.68%）。
+边界带 mIoU 从 54.84% 提升到 61.13%，增益主要来自轮廓定位。
+完整协议见 [RESULTS.md](RESULTS.md)（VOC）与 [TRAINAUG.md](TRAINAUG.md)（VOC+SBD trainaug）。
+
+## 消融与完整指标
+
+### VOC2012 全图单尺度消融
+
+| 模型与增量 | mIoU | pAcc | mAcc | 边界带 mIoU | 原图 mIoU |
+|---|---:|---:|---:|---:|---:|
+| DeepLabV3–ResNet101（COCO+VOC 权重） | 78.65 | 95.14 | 88.06 | 60.01 | 78.61 |
+| 原始 DINOv3 + PSPNet | 84.53 | 96.78 | 91.23 | 54.84 | 84.40 |
+| 多层融合（Strata） | 84.56 | 96.80 | 91.29 | 56.75 | 84.43 |
+| 多层融合 + 边界分支（Strata+Edge） | 84.39 | 96.79 | 91.12 | 57.25 | 84.29 |
+| 上一行 + RGB 引导 | 84.67 | 96.88 | 91.04 | 60.22 | 84.58 |
+| 边界分支 + soft Dice | 84.68 | 96.84 | 91.28 | 58.15 | 84.59 |
+| **边界分支 + soft Dice + RGB 引导** | **85.02** | **96.93** | **91.24** | **61.13** | **84.95** |
+
+### VOC+SBD trainaug（10,582 张）完整指标
+
+| 模型 | 全图单尺度 | 全图十视图 | 中心单尺度 | 中心十视图 |
+|---|---:|---:|---:|---:|
+| base | 83.25 | 83.61 | 83.66 | 83.92 |
+| dice（StrataEdge-PSP） | 83.39 | 83.67 | 83.76 | 83.82 |
+| dice + RGB 引导 | 83.67 | 83.62 | 84.01 | 83.82 |
+| dual | 83.76 | 84.07 | 84.08 | 84.14 |
+| dual + RGB 引导 | 83.92 | 83.96 | 84.21 | 84.05 |
+
+trainaug 整体较 1,464 张组低 1.1–2.6 个百分点；逐协议对比见 [TRAINAUG.md](TRAINAUG.md)。
+
+## 可视化
+
+### 单图 Demo
+
+![overlay 与 mask 并排](figures/demo.png)
+
+左：检测框 + 语义分割叠加；右：VOC 类别掩码。检测框来自 Torchvision Faster R-CNN R50-FPN-V2（仅演示用）。
+
+### 定性对比
+
+![六张验证图的输入、真值、基线与 StrataEdge-PSP 对比](figures/examples.jpg)
+
+### 训练与收敛
+
+![VOC / trainaug 的 base 与 dice 训练 loss](figures/loss_curves.png)
+
+![trainaug dice 的 train loss 与 val mIoU](figures/convergence.png)
+
+### 逐类与口径对比
+
+![dice 相对 base 的逐类 IoU 变化](figures/per_class_delta.png)
+
+![各模型在四种评测口径下的 mIoU](figures/model_comparison.png)
 
 ## 方法概览
-
-训练用语义交叉熵 + 边界监督 + 前景类 soft Dice；推理可选 RGB 引导滤波把局部边缘信息反馈给类别概率。
-各组件可独立开关，逐项消融见 [RESULTS.md](RESULTS.md)。
 
 | 运行名 | 解码器及训练方式 |
 |---|---|
@@ -36,42 +90,6 @@
 | dual / dual_guided | base 与 dice 共享一次骨干前向，两个头概率等权平均 |
 | augmented / adapted / lora | 从 boundary 末轮继续训练 6 轮，分别冻结、微调末两 block、末两层 Q/V 做 rank-8 LoRA |
 | context | 冻结骨干上增设图像级类别存在性先验 |
-
-## 结果可视化
-
-### 单图 Demo（检测 + 分割）
-
-![检测框与语义分割叠加（左）与 VOC 类别掩码（右）并排](figures/demo.png)
-
-[检测框与置信度](figures/demo_objects.json) · [分割掩码](figures/demo_mask.png)。
-分割由 StrataEdge-PSP（trainaug dice_guided）给出，检测框来自 Torchvision Faster R-CNN R50-FPN-V2（仅用于演示）。
-
-### 定性对比
-
-![等距抽取六张验证图的输入、真值、基线与 StrataEdge-PSP 分割对比](figures/examples.jpg)
-
-### 训练曲线
-
-![VOC 与 trainaug 两组协议下 base / dice 的训练 loss 曲线](figures/loss_curves.png)
-
-两组模型均训练 16 轮（batch 8、seed 42），loss 单调下降至收敛。
-
-### 收敛诊断
-
-![trainaug dice 的训练 loss 与 VOC 验证 mIoU 随轮次变化](figures/convergence.png)
-
-训练 loss 持续下降，但 VOC 验证 mIoU 在第 8 轮即见顶（83.76%），说明继续训练主要拟合 trainaug 分布，
-对 VOC 验证集不再带来整体增益。
-
-### 逐类对比
-
-![trainaug 单尺度下 dice 相对 base 的逐类 IoU 变化](figures/per_class_delta.png)
-
-增益集中在椅子、盆栽、鸟、自行车、羊等细长或铰接结构，与边界监督的定位作用一致。
-
-### 模型与评测口径对比
-
-![trainaug 各模型在四种评测口径下的 mIoU](figures/model_comparison.png)
 
 ## 安装
 
