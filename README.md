@@ -5,9 +5,7 @@
 ![Task](https://img.shields.io/badge/task-semantic%20segmentation-4B8BBE)
 ![Dataset](https://img.shields.io/badge/dataset-PASCAL%20VOC2012-2E7D32)
 
-**Language**: Python 3.13 · **Framework**: PyTorch 2.11 + torchvision · **Backbone**: DINOv3 ViT-S/16 (frozen)
-
-**StrataEdge-PSP** 是一个基于 **DINOv3 ViT-S/16** 骨干与 **PSPNet** 金字塔池化解码器的图像语义分割网络，
+**StrataEdge-PSP**（目前仍是 demo / “幼年体”形态）是一个基于 **DINOv3 ViT-S/16** 骨干与 **PSPNet** 金字塔池化解码器的图像语义分割网络，
 在标准 PSP 头之上加入两项改进：**Strata**（跨层特征融合）与 **Edge**（边界监督）。
 
 - **Strata**：逐位置加权融合 DINOv3 第 3、6、9 层特征，残差注入第 12 层，为 PSP 解码器补充浅层细节；
