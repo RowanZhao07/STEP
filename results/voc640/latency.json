@@ -1,0 +1,55 @@
+{
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "torch": "2.11.0+cu128",
+  "precision": "fp16 autocast",
+  "warmup": 25,
+  "repetitions": 150,
+  "input": "1x3x640x640 normalized synthetic tensor on GPU",
+  "output": "640x640 CUDA uint8 argmax",
+  "prefix_cache": false,
+  "tta": false,
+  "measures": {
+    "psp4": {
+      "epoch": 55,
+      "sha256": "b2ca6648dd881928d0b1ae6909e97fb4e2acbc1c877fb6ffd4a8f4d7bf037a70",
+      "tunable": 10800661,
+      "head": 3698965,
+      "raw": {
+        "median_ms": 13.420032024383545,
+        "p95_ms": 14.44239363670349,
+        "mean_ms": 13.465224533081054,
+        "images_per_second": 74.26537875719956,
+        "warm_MiB": 111.861328125,
+        "peak_MiB": 150.0927734375
+      }
+    },
+    "query4": {
+      "epoch": 40,
+      "sha256": "b868e23b3de21d9b8f53a122f98315ad569d45bcb422aac0f062f8e0e54647d6",
+      "tunable": 10964656,
+      "head": 3862960,
+      "raw": {
+        "median_ms": 14.669360160827637,
+        "p95_ms": 16.234035110473634,
+        "mean_ms": 14.86512024561564,
+        "images_per_second": 67.27157153639189,
+        "warm_MiB": 113.451171875,
+        "peak_MiB": 168.43310546875
+      }
+    },
+    "no_coord4": {
+      "epoch": 40,
+      "sha256": "94fbe6a5ef66273ec7a9249fd5c8dc10f883aa0c9c926a87d57e3f0cce6ecdbe",
+      "tunable": 10964656,
+      "head": 3862960,
+      "raw": {
+        "median_ms": 14.819328308105469,
+        "p95_ms": 16.31268672943115,
+        "mean_ms": 14.943300272623699,
+        "images_per_second": 66.91962162013245,
+        "warm_MiB": 113.451171875,
+        "peak_MiB": 168.43310546875
+      }
+    }
+  }
+}

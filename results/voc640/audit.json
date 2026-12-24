@@ -1,0 +1,31 @@
+{
+  "backbone_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+  "side": 640,
+  "reference": {
+    "training_pairs": 21,
+    "metric_test": "equal confusion",
+    "loss_test": "stride=1 close",
+    "reference_files": {
+      "data.py": "e157d089d31ecc07bf8cd5f186ed1aead127c663f1844959508f2865d9bc94c1",
+      "metrics.py": "3071b2faa0e787440fe3c89866124e984aa318f3f604739b63cad220b78f8e3b",
+      "losses.py": "dd0b515b122877c3bd465060b4477c8d6a15039a324402fef588e19a3db945e9"
+    }
+  },
+  "train": {
+    "images": 1464,
+    "valid_pixels": 566764502,
+    "native_valid_pixels": 248127236,
+    "ids_sha256": "129f1fe991729b1862115b77738c938c149c1f167baa02b4b3186aea9f0d6a84",
+    "pairs_sha256": "918c73ccc6322056638a3c2f6ee956499ce932556ebcaf35beb77ed59f3dd443",
+    "aligned_with_reference": 1464
+  },
+  "val": {
+    "images": 1449,
+    "valid_pixels": 560758523,
+    "native_valid_pixels": 244886857,
+    "ids_sha256": "6f8edc37993764f6e212237d39546fb595246244147e8a050813c520aac0ade1",
+    "pairs_sha256": "c1ea00d84c30e173946275b38b8e045c14c12fa24cee73a146e2efb9fe95e14b",
+    "aligned_with_reference": 1449
+  },
+  "overlap_jpeg": 0
+}

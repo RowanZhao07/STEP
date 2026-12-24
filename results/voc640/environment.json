@@ -1,0 +1,22 @@
+{
+  "platform": "Windows",
+  "python": "3.13.9",
+  "gpu": "NVIDIA GeForce RTX 4060 Laptop GPU",
+  "gpu_memory_MiB": 8188,
+  "nvidia_driver": "591.74",
+  "cuda_runtime": "12.8",
+  "torch": "2.11.0+cu128",
+  "torchvision": "0.26.0+cu128",
+  "pillow": "12.3.0",
+  "numpy": "2.5.4",
+  "upstream": "https://github.com/slowroedeer/dinov3-pspnet/tree/55e49d9d49f3933c94578687ba29cbd698f16859",
+  "reference": "https://github.com/yuuniqueh/dinov3-pspnet-voc-segmentation/tree/ba9b68621f954ab72e9f6078aa0f1b1164592ae0",
+  "vit_up_source": "https://github.com/krispinwandel/vit-up/tree/d1f2d388fd74705a4d78b48eb1f700218592bc58",
+  "initial_backbone": "dinov3_vits16_pretrain_lvd1689m-08c60483.pth",
+  "backbone_sha256": "08c60483bc63c04f533611e34bf70b120eedb7240f469bc16e9e20bf344b941d",
+  "data": "VOCtrainval_11-May-2012.zip, official segmentation train and val subsets, CRC checked on extraction",
+  "training_notes": [
+    "psp4 resumed at the last complete epoch after desktop interruptions following epochs 30 and 31. Only complete epochs enter history.",
+    "The seed fixes augmentation and initialization, not every GPU kernel. Independent evaluation uses batch size 8 and CUDA autocast."
+  ]
+}
