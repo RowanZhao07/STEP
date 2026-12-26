@@ -1,0 +1,96 @@
+{
+  "checkpoints": {
+    "shared": {
+      "epoch": 40,
+      "seed": 42,
+      "gate": "shared",
+      "sha256": "b868e23b3de21d9b8f53a122f98315ad569d45bcb422aac0f062f8e0e54647d6"
+    },
+    "none": {
+      "sha256": "1aa777830b9eee328bf823a2a0e84e78bfa2085631b785b6fa73a41231ce9416",
+      "epoch": 43,
+      "arch": "query",
+      "gate": "none",
+      "seed": 42,
+      "params": 10964656
+    },
+    "none_e40": {
+      "sha256": "44b88b0891e3dd51832886303b306b99c9842f8ab1553fac2e8419e8c41b076c",
+      "epoch": 40,
+      "arch": "query",
+      "gate": "none",
+      "seed": 42,
+      "params": 10964656
+    },
+    "shift": {
+      "sha256": "0691e808d18b154b7e6e3eaf0d49cb7771eb361a636e2e510b0cdd58dc92fe43",
+      "epoch": 55,
+      "arch": "query",
+      "gate": "shift",
+      "seed": 42,
+      "params": 10964656
+    },
+    "shift_e40": {
+      "sha256": "e5ffe69af401254203992273d8c12e19533fbd4375878300a7c48a8d59581e2d",
+      "epoch": 40,
+      "arch": "query",
+      "gate": "shift",
+      "seed": 42,
+      "params": 10964656
+    },
+    "residual": {
+      "sha256": "78aa410cee990bd15c318da5db14942da21e6d252e7b147320ef4393e1b31bf1",
+      "epoch": 42,
+      "arch": "query",
+      "gate": "residual",
+      "seed": 42,
+      "params": 10964656
+    },
+    "residual_e40": {
+      "sha256": "492802195faae165a014050533eab561613b819dee6a0cfb2dc3916656e10275",
+      "epoch": 40,
+      "arch": "query",
+      "gate": "residual",
+      "seed": 42,
+      "params": 10964656
+    },
+    "separate": {
+      "sha256": "48b823dd307310fb1418b0f1f41f79cf56cf99c8ca8d9e8a71a068486aa19572",
+      "epoch": 41,
+      "arch": "query",
+      "gate": "separate",
+      "seed": 42,
+      "params": 10964689
+    },
+    "separate_e40": {
+      "sha256": "852657cb15e2e9fee1733ea295d24033e404e26d8586c63d94829678d80f4da5",
+      "epoch": 40,
+      "arch": "query",
+      "gate": "separate",
+      "seed": 42,
+      "params": 10964689
+    }
+  },
+  "widths": [
+    8
+  ],
+  "lookup": {
+    "shared": "shared",
+    "shared_e40": "shared",
+    "none": "none",
+    "none_e40": "none_e40",
+    "shift": "shift",
+    "shift_e40": "shift_e40",
+    "residual": "residual",
+    "residual_e40": "residual_e40",
+    "separate": "separate",
+    "separate_e40": "separate_e40"
+  },
+  "images": 5000,
+  "ids_sha256": "3b4ea1d567a37f2d71549dd28f1783abf45270b84cffcee2acb008006fdf9d7f",
+  "size": 640,
+  "batch": 8,
+  "counts_sha256": "37b974f2c6a4d674fa1e279946813ebbd44a502b8b80e906c3883443525fdb71",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

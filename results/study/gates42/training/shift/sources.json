@@ -1,0 +1,12 @@
+{
+  "step/train.py": "bd7e5f2614f37052a3bad014939d952ab14e88952f09dc33b05d0049212d5782",
+  "step/models/model.py": "594dd536ac76599bfddda2df220939b181faf368a3ef96ef26fb0d66fcdca186",
+  "step/models/segmentor.py": "f297e4ae851e25d23eb6ccfd5952a05024baccc3d0d4ab4678de2fa9c29356a3",
+  "step/data.py": "b9015e79952f56951333f2b1a4eff1fae19a98be556703decf17daf9e1edaccb",
+  "step/voc.py": "6696c4986141917b1bab9a6e5370435e127c1edb2415ac1b79be656ec22ea540",
+  "step/metrics.py": "7d13a23cfee13f0f00b3a822786e3acfdc55087067c4fd8515600f06a43ad43f",
+  "step/io.py": "648c62c98e4b6e6dffe689fabb1a7268013c695dfad38b586208a710e3fabbda",
+  "step/paths.py": "71b65dbbb21d72d2bd3fa544686487daf66e5f11f4ca8b1411c385451eff8235",
+  "step/presets.py": "7146ec0e592c060e79e714ed1d123f0cd993058f6c599cd762d1e833e3689364",
+  "step/models/query_head.py": "6a2b2da3e467598f6b865101b4a6c3a802835f4e5b47f4d95999489a152d0996"
+}

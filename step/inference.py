@@ -13,7 +13,7 @@ from step.visualization import palette
 def load_model(path):
     state = torch.load(path, map_location="cpu", weights_only=True)
     net = state["net"]
-    model = StepModel(net["arch"], net["depth"], net["size"])
+    model = StepModel(net["arch"], net["depth"], net["size"], net.get("gate", "shared"))
     model.restore(net)
     return model.eval(), state["config"], state["epoch"], state["metrics"]
 

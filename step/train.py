@@ -163,6 +163,9 @@ def options():
     p.add_argument("--stride", type=int, choices=(1, 2, 4), default=2)
     p.add_argument("--dice", type=float, default=0.2)
     p.add_argument("--edge", type=float, default=0.1)
+    p.add_argument("--gate", choices=("shared", "none", "shift", "residual", "separate"),
+                   default="shared", help="Which STEP-C corrections use the predicted edge map")
+    p.add_argument("--save-epoch", type=int, help="Also keep a pre-specified epoch for matched comparisons")
     p.add_argument("--data", type=Path, default=DATA)
     p.add_argument("--no-cache", action="store_true")
     p.add_argument("--resume", action="store_true")
@@ -172,6 +175,10 @@ def options():
     if args.batch < 2 or 1464 % args.batch == 1 or args.epochs <= args.warmup:
         p.error("PSP pooling needs at least 2 images per training batch and epochs > warmup")
     args.arch = MODELS[args.name]
+    if args.gate != "shared" and args.arch != "query":
+        p.error("--gate ablations require query4")
+    if args.save_epoch is not None and not 1 <= args.save_epoch <= args.epochs:
+        p.error("--save-epoch must be within the training schedule")
     return args
 
 
@@ -180,7 +187,8 @@ def train(cfg):
         ctypes.windll.kernel32.SetThreadExecutionState(0x80000001)
     torch.set_num_threads(4)
     torch.manual_seed(cfg.seed)
-    out = RUNS / ("smoke" if cfg.smoke else "experiments") / cfg.name
+    run = cfg.name if cfg.gate == "shared" else f"{cfg.name}_{cfg.gate}"
+    out = RUNS / ("smoke" if cfg.smoke else "experiments") / run
     out.mkdir(parents=True, exist_ok=True)
     checkpoint = out / "last.pt"
     if not cfg.resume and (out / "config.json").exists():
@@ -189,7 +197,7 @@ def train(cfg):
     val = split_rows(cfg.data, "val")
     if cfg.smoke:
         rows, val = rows[: cfg.batch * 5], val[: cfg.val_batch * 2]
-    model = StepModel(cfg.arch, cfg.depth, cfg.size)
+    model = StepModel(cfg.arch, cfg.depth, cfg.size, cfg.gate)
     opt, params = configure(cfg, model)
     scaler = torch.amp.GradScaler("cuda", init_scale=4096)
     norm = Normalize()
@@ -259,6 +267,8 @@ def train(cfg):
             )
             history.append(record)
             payload = dict(config=meta, epoch=epoch, net=model.export(), metrics=metrics)
+            if epoch == cfg.save_epoch:
+                atomic_save(payload, out / f"epoch{epoch}.pt")
             if metrics["mIoU"] > best:
                 best = metrics["mIoU"]
                 atomic_save(payload, out / "best.pt")

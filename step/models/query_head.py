@@ -4,6 +4,7 @@ See docs/protocol.md for the ViT-Up, PixelUp and FRED design references.
 """
 
 import math
+from copy import deepcopy
 
 import torch
 from torch import nn
@@ -51,11 +52,14 @@ class LocalQuery(nn.Module):
 class QueryPSP(nn.Module):
     """One PSP classifier, a stride-4 residual and a bounded learned sampling field."""
 
-    def __init__(self, arch):
+    def __init__(self, arch, gate="shared"):
         super().__init__()
         if arch not in ("query", "no_coord"):
             raise ValueError(arch)
         self.arch = arch
+        if gate not in ("shared", "none", "shift", "residual", "separate"):
+            raise ValueError(gate)
+        self.gate = gate
         self.psp = PSPNetDecoder()
         self.adapters = nn.ModuleList(conv(384, 48) for _ in range(3))
         self.mix = nn.Conv2d(144, 3, 1)
@@ -71,6 +75,9 @@ class QueryPSP(nn.Module):
         for m in (self.shift, self.residual):
             nn.init.zeros_(m.weight)
             nn.init.zeros_(m.bias)
+        if gate == "separate":
+            # Same initialization and RNG stream. Gradients can then separate the heads.
+            self.edge_residual = deepcopy(self.edge)
 
     def forward(self, levels, image):
         coarse = self.psp(levels[:, -1].contiguous(memory_format=torch.channels_last))
@@ -93,10 +100,16 @@ class QueryPSP(nn.Module):
         smooth = resize(coarse, query.shape[-2:])
         decoded = self.decode(torch.cat([query, rgb, smooth], 1))
         edge = self.edge(decoded)
-        # One supervised boundary probability scales both the displacement and class residual.
-        # Convert the bounded displacement from patch units to grid_sample coordinates.
+        # Disabling a gate leaves the correction branch and edge supervision in place.
         gate = edge.float().sigmoid()
-        shift = (0.75 * self.shift(decoded).float().tanh() * gate).permute(0, 2, 3, 1)
+        shift_gate = 1.0 if self.gate in ("none", "residual") else gate
+        residual_gate = 1.0 if self.gate in ("none", "shift") else gate
+        supervision = edge[:, 0]
+        if self.gate == "separate":
+            second = self.edge_residual(decoded)
+            residual_gate = second.float().sigmoid()
+            supervision = torch.cat([edge, second], 1)
+        shift = (0.75 * self.shift(decoded).float().tanh() * shift_gate).permute(0, 2, 3, 1)
         grid = grid[None] + shift * grid.new_tensor([2 / w, 2 / h])
         guided = F.grid_sample(coarse.float(), grid, padding_mode="border", align_corners=False)
-        return guided + gate * self.residual(decoded).float(), edge[:, 0]
+        return guided + residual_gate * self.residual(decoded).float(), supervision

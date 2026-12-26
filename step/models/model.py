@@ -11,11 +11,14 @@ from step.voc import LAYERS, SHA, encoder
 
 
 class StepModel(nn.Module):
-    def __init__(self, arch, depth=4, size=640):
+    def __init__(self, arch, depth=4, size=640, gate="shared"):
         super().__init__()
         if depth != 4 or size != 640:
             raise ValueError((depth, size))
         self.size, self.arch, self.depth = size, arch, depth
+        if arch != "query" and gate != "shared":
+            raise ValueError("Gate ablations use STEP-C only")
+        self.gate = gate
         self.vit = encoder()
         self.start = len(self.vit.blocks) - depth
         self.early = [] if arch == "base" else LAYERS[:-1]
@@ -30,7 +33,7 @@ class StepModel(nn.Module):
         else:
             from step.models.query_head import QueryPSP
 
-            self.head = QueryPSP(arch)
+            self.head = QueryPSP(arch, gate)
         self.head.cuda().to(memory_format=torch.channels_last)
         self.side = size // 16
         self.rope = self.vit.rope_embed(H=self.side, W=self.side)
@@ -77,6 +80,7 @@ class StepModel(nn.Module):
     def export(self):
         return dict(
             arch=self.arch,
+            gate=self.gate,
             depth=self.depth,
             size=self.size,
             backbone_sha256=SHA,
@@ -89,6 +93,7 @@ class StepModel(nn.Module):
     def restore(self, data):
         if (
             data["backbone_sha256"] != SHA
+            or data.get("gate", "shared") != self.gate
             or data.get("stem") is not None
             or (data["depth"], data["arch"], data["size"]) != (self.depth, self.arch, self.size)
         ):
@@ -123,6 +128,11 @@ def criterion(logits, edge, y, dice_weight, edge_weight, stride):
         valid = small != 255
         band = edge_band(small, 2).float()
         pos = ((valid.sum() - band.sum()) / band.sum().clamp_min(1)).clamp(1, 20)
+        if edge.ndim == 4:
+            # Two independently predicted maps receive the same target. Keep the
+            # total BCE weight equal to the shared-head experiment.
+            band = band[:, None].expand_as(edge)
+            valid = valid[:, None].expand_as(edge)
         bce = F.binary_cross_entropy_with_logits(edge.float(), band, pos_weight=pos, reduction="none")
         loss = loss + edge_weight * (bce * valid).sum() / valid.sum().clamp_min(1)
     return loss

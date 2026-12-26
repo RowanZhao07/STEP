@@ -1,0 +1,31 @@
+{
+  "checkpoints": {
+    "shared": {
+      "sha256": "b868e23b3de21d9b8f53a122f98315ad569d45bcb422aac0f062f8e0e54647d6",
+      "epoch": 40,
+      "arch": "query",
+      "gate": "shared",
+      "seed": 42,
+      "params": 10964656
+    }
+  },
+  "widths": [
+    8
+  ],
+  "interventions": [
+    "none",
+    "shift",
+    "residual",
+    "drop_shift",
+    "drop_residual",
+    "drop_both"
+  ],
+  "control_matched": true,
+  "images": 1449,
+  "ids_sha256": "6f8edc37993764f6e212237d39546fb595246244147e8a050813c520aac0ade1",
+  "size": 640,
+  "batch": 8,
+  "counts_sha256": "dd522ef127fd738dd8cf864af9c96a3fc57e84ca982dd85bc14b11ca2b149e6c",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}

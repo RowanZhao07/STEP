@@ -1,0 +1,39 @@
+{
+  "checkpoints": {
+    "psp4": {
+      "sha256": "b2ca6648dd881928d0b1ae6909e97fb4e2acbc1c877fb6ffd4a8f4d7bf037a70",
+      "epoch": 55,
+      "arch": "base",
+      "gate": null,
+      "seed": 42,
+      "params": 10800661
+    },
+    "query4": {
+      "sha256": "b868e23b3de21d9b8f53a122f98315ad569d45bcb422aac0f062f8e0e54647d6",
+      "epoch": 40,
+      "arch": "query",
+      "gate": "shared",
+      "seed": 42,
+      "params": 10964656
+    },
+    "no_coord4": {
+      "sha256": "94fbe6a5ef66273ec7a9249fd5c8dc10f883aa0c9c926a87d57e3f0cce6ecdbe",
+      "epoch": 40,
+      "arch": "no_coord",
+      "gate": "shared",
+      "seed": 42,
+      "params": 10964656
+    }
+  },
+  "widths": [
+    8
+  ],
+  "contour_radius": 2,
+  "images": 5000,
+  "ids_sha256": "3b4ea1d567a37f2d71549dd28f1783abf45270b84cffcee2acb008006fdf9d7f",
+  "size": 640,
+  "batch": 8,
+  "counts_sha256": "6328b03e6e317695cd418dca69937b98c436c8357d858461aa52782bf94feb59",
+  "torch": "2.11.0+cu128",
+  "device": "NVIDIA GeForce RTX 4060 Laptop GPU"
+}
